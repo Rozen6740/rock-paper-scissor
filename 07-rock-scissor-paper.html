@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Rock Paper Scissor</h1>
+  <!--for Rock-->
+  <button onclick="
+   const computerMove= ComputerMove();
+   playGame('rock',computerMove);
+  
+  ">Rock</button>
+  <!--For Paper-->
+  <button onclick="
+   const computerMove= ComputerMove();
+   playGame('paper',computerMove);
+  ">Paper</button>
+
+  <!--scissor-->
+  <button
+  onclick="
+  const computerMove=ComputerMove();
+  playGame('Scissor',computerMove);
+">
+
+ 
+  Scissors
+  </button>
+  
+  <script>
+    function playGame(playerMove,computerPick){
+      let result='';
+      if(playerMove=='Scissor')
+      {
+        if(computerPick === 'rock'){
+    result='you loose';
+   
+  }
+  else if(computerPick === 'Scissor'){
+   result='Draw';
+
+  }
+  else if(computerPick === 'paper'){
+    result='you win';
+
+        
+
+      }
+      alert(`you picked ${playerMove}.computer picked ${computerPick}. ${result}`);
+    }
+    if(playerMove==='paper'){
+      if(computerPick === 'rock'){
+    result='you won';
+   
+  }
+  else if(computerPick === 'Scissor'){
+   result='you loose';
+
+  }
+  else if(computerPick === 'paper'){
+    result='draw';
+
+  }
+  alert(`you picked ${playerMove}.computer picked ${computerPick}. ${result}`);
+
+
+    }
+    if(computerPick === 'rock'){
+    result='tie';
+   
+  }
+  else if(computerPick === 'Scissor'){
+   result='you win';
+
+  }
+  else if(computerPick === 'paper'){
+    result='you loose';
+
+  }
+  alert(`you picked ${playerMove}.computer picked ${computerPick}. ${result}`);
+  }
+     
+    function ComputerMove(){
+      let computerpick='';
+      
+            const randomNumber=Math.random();
+       
+            if(randomNumber<=1/3){
+          computerpick='rock';
+        }
+        else if(randomNumber>1/3&&randomNumber<=2/3){
+          computerpick='Scissor';
+        }
+        else if(randomNumber>2/3 && randomNumber<=1){
+          computerpick='paper';
+
+  }
+  return computerpick ;
+
+    }
+  </script>
+</body>
+
+</html>
