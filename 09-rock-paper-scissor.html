@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <p>Rock Paper Scissors</p>
+  <button onclick="
+  let playerMove='rock';
+  let computerMove=ComputerMove();
+  
+  playGame(playerMove,computerMove);
+  "
+  >Rock</button>
+  <button onclick="
+  playerMove='paper';
+  computerMove=ComputerMove();
+  playGame(playerMove,computerMove);
+  ">
+    Paper
+  </button>
+  <button onclick="
+   playerMove='scissor';
+  computerMove=ComputerMove();
+  playGame(playerMove,computerMove);
+   
+  ">
+  Scissor
+
+  </button>
+  
+</body>
+<script>
+  function ComputerMove(){
+    let randomNumber=Math.random();
+  let computerMove='';
+  if(randomNumber>=0&&randomNumber<=0.3){
+     computerMove='rock';
+  }
+  else if(randomNumber>=0.3&&randomNumber<=0.7){
+    computerMove='scissor';
+
+  }
+  else{
+   computerMove='paper';
+  }
+  return computerMove;
+  }
+  function  playGame(playerMove,computerMove)
+  {
+    if(playerMove==='rock'&&computerMove==='rock'){
+      console.log('draw');
+
+    }
+    else if(playerMove==='rock'&&computerMove==='scissor'){
+      console.log('win');
+
+    }
+    else if(playerMove==='rock'&&computerMove==='paper'){
+      console.log('loose');
+
+    }
+    else if(playerMove==='paper'&&computerMove==='rock'){
+      console.log('win');
+    }
+    else if(playerMove==='paper'&&computerMove==='paper'){
+      console.log('draw');
+    }
+    else if(playerMove==='paper'&&computerMove==='scissor'){
+      console.log('loose');
+    }
+     else if(playerMove==='scissor'&&computerMove==='rock'){
+      console.log('loose');
+    }
+    else if(playerMove==='scissor'&&computerMove==='paper'){
+      console.log('win');
+    }
+    else if(playerMove==='scissor'&&computerMove==='scissor'){
+      console.log('draw');
+     
+    }
+  }
+</script>
+</html>
